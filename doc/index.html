@@ -9,6 +9,7 @@
   <meta property="og:description" content="A self-hosted knowledge application stack with Rust, React, PostgreSQL, Qdrant, and model APIs.">
   <meta property="og:type" content="website">
   <title>Ragers — A distributed RAG workspace</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -86,7 +87,7 @@
     .card h3 { margin: 0 0 7px; font-size: 13px; }
     .card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
     .platform { padding-top: 0 !important; }
-    .topology { display: grid; grid-template-columns: 1fr 1.2fr 1.4fr; gap: 12px; align-items: stretch; }
+    .topology { display: grid; grid-template-columns: minmax(0, .9fr) 32px minmax(0, 1.05fr) 32px minmax(0, 1.3fr); gap: 12px; align-items: stretch; }
     .topology-column { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
     .topology-label { margin: 0 0 2px; color: var(--muted); font: 9px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; }
     .node { position: relative; padding: 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
@@ -117,7 +118,7 @@
       .hero-grid { grid-template-columns: 1fr; gap: 28px; }
       .hero-image { max-width: 760px; }
       .topology { grid-template-columns: 1fr; }
-      .connector { min-height: 15px; transform: rotate(90deg); }
+      .connector { width: 24px; height: 24px; min-height: 24px; justify-self: center; transform: rotate(90deg); }
       .topology-column:first-child, .topology-column:nth-child(3) { display: grid; grid-template-columns: repeat(2, 1fr); }
       .topology-column:first-child .topology-label, .topology-column:nth-child(3) .topology-label { grid-column: 1 / -1; }
     }
