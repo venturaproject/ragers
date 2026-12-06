@@ -19,7 +19,7 @@ embeddings, vector search, answer generation) was added in their place.
 
 - [Features](#features)
 - [Architecture](#architecture)
-- [Architecture and design notes](#architecture-and-design-notes)
+- [Documentation](#documentation)
 - [Quick start (dev)](#quick-start-dev)
 - [Configuration](#configuration)
 - [RAG API](#rag-api)
@@ -66,7 +66,8 @@ flowchart LR
     API -->|vectors + chunk payloads| Qdrant[(Qdrant<br/>vector index)]
     API -->|BM25 full-text index| Tantivy[Tantivy<br/>in-process]
     API -->|read-only source sync| ERP[(ERP / CRM<br/>separate Postgres)]
-    API -->|embeddings + answer generation| LLM[OpenAI-compatible<br/>LLM endpoint]
+     API -->|embeddings| NVIDIA[NVIDIA NIM]
+     API -->|answer generation + fallback| Chat[Groq → NVIDIA<br/>circuit breakers]
 ```
 
 `erp-db` is deliberately not the same database as `postgres`: it simulates
@@ -110,8 +111,11 @@ messages back into the model: each answer is grounded independently in the
 retrieved indexed content. Tantivy provides the separate in-process BM25
 full-text search index; Qdrant is the vector store used by RAG retrieval.
 
-For the backend's layers, repository ports, startup wiring, and key design
-trade-offs, see [Architecture and design notes](doc/architecture-and-design.md).
+## Documentation
+
+Project documentation is collected under [`doc/`](doc/contents.md), including
+[system architecture](doc/architecture.md), backend and frontend guides, and
+design principles.
 
 ## Quick start (dev)
 
@@ -137,10 +141,14 @@ ones:
 
 | Variable | Default | |
 |---|---|---|
-| `LLM_API_KEY` | _(unset)_ | Empty ⇒ RAG routes disabled (503). One NVIDIA NIM (or other OpenAI-compatible) account behind both embeddings and chat. |
-| `LLM_BASE_URL` | NVIDIA's hosted NIM catalog | **See [Security](#security) — this is the one to change for a strategic-sector deployment.** |
+| `LLM_API_KEY` | _(unset)_ | NVIDIA NIM key for embeddings and NVIDIA answer fallback. Empty ⇒ RAG routes disabled (503). |
+| `LLM_BASE_URL` | NVIDIA's hosted NIM catalog | Embeddings and NVIDIA chat endpoint. **See [Security](#security) — this is the one to change for a strategic-sector deployment.** |
 | `EMBEDDINGS_MODEL` | `nvidia/nemotron-3-embed-1b` | 2048-dim. Changing models means recreating the Qdrant collection. |
-| `CHAT_MODEL` | `meta/llama-3.2-11b-vision-instruct` | Answer generation. |
+| `CHAT_MODEL` | `minimaxai/minimax-m3.1-flash` | NVIDIA answer fallback model. |
+| `GROQ_TOKEN` | _(unset)_ | Optional Groq key. When configured, Groq is tried first for answer generation; NVIDIA is the fallback. |
+| `GROQ_BASE_URL` | `https://api.groq.com/openai/v1` | OpenAI-compatible Groq API root. |
+| `GROQ_CHAT_MODEL` | `openai/gpt-oss-120b` | Groq answer model. |
+| `GROQ_MAX_COMPLETION_TOKENS` | `4096` | Output-token ceiling for Groq. |
 | `QDRANT_URL` | `http://qdrant:6334` | The bundled service by default. |
 | `ERP_DATABASE_URL` | _(unset)_ | Empty ⇒ `/api/rag/sync/erp` answers 503. `compose.dev.yml` bundles a seeded `erp-db` by default. |
 | `RAG_TOP_K` | `8` | Default chunks retrieved per query. |
@@ -198,32 +206,30 @@ context.
   tenant's).
 - **Rate limiting** (per-IP, Redis-backed when `REDIS_URL` is set) and
   **per-client AI-token quotas** on every LLM-backed call.
+- **Chat-provider failover**: optional Groq-first answer generation with
+  NVIDIA fallback. Each provider has an independent circuit breaker (opens
+  after three consecutive failures, probes again after 30 seconds). Embeddings
+  remain on NVIDIA; changing the embedding provider/model requires rebuilding
+  the Qdrant collection.
 - **Refuse-to-boot** in production (`APP_ENV=production`) on a weak/default
   seed password, a known default API key, or `SEED_DEMO_USERS=true`.
 
 ### Hosted vs. self-hosted inference — read this before a real deployment
 
-By default, `LLM_BASE_URL` points at NVIDIA's free, hosted NIM catalog
-(`integrate.api.nvidia.com`). That's the right choice for developing against
-this boilerplate: no infrastructure to run, no cost. It is very likely **not**
-the right choice for a business application in a strategic sector (defense,
-critical infrastructure, health, finance) that needs the strongest realistic
-data-handling guarantees: every ingested chunk and every question is sent to a
-third-party cloud endpoint outside your network, with no control over data
-residency and no contractual guarantee of what a free tier does with the
-request.
+By default, `LLM_BASE_URL` points at NVIDIA's hosted NIM catalog
+(`integrate.api.nvidia.com`). If `GROQ_TOKEN` is configured, retrieved sources
+and questions are sent to Groq first for answer generation; NVIDIA is the
+fallback. Embedding requests always go to the configured NVIDIA endpoint.
+This hosted setup is useful for development, but is likely **not** appropriate
+for a strategic-sector deployment (defense, critical infrastructure, health,
+finance) without reviewing the providers' data-handling, residency, and
+contractual terms.
 
-**The fix doesn't require touching this codebase.** `LLM_BASE_URL` is already
-just an OpenAI-compatible chat-completions/embeddings endpoint — NVIDIA NIM
-can be **self-hosted** (the same microservices that back their cloud, running
-on your own GPUs, inside your own network/VPC) behind that exact API shape.
-Moving from the free hosted API to a private deployment is a one-line env
-change (`LLM_BASE_URL=https://your-internal-nim/v1`), not a rewrite. The
-trade-off is real, though: self-hosting means owning GPUs and the ops burden
-of running them — there is no way to have "free, hosted, and data never
-leaves the network" all at once. PII redaction and the prompt-injection
-mitigation above reduce exposure either way, but they don't substitute for
-that architectural decision when the data is genuinely sensitive.
+NVIDIA NIM can be **self-hosted** behind the same OpenAI-compatible API shape;
+set `LLM_BASE_URL` to the private endpoint. If Groq is enabled, remove
+`GROQ_TOKEN` (or do not configure it) when questions and retrieved content must
+stay within the NVIDIA deployment. PII redaction and prompt-injection
+mitigations reduce exposure but do not replace a provider/data-residency review.
 
 ## Development
 

@@ -54,15 +54,21 @@ pub struct Config {
     /// service rather than an optional integration.
     pub qdrant_url: String,
     pub qdrant_collection: String,
-    /// Drives both the embeddings and the answer-generation calls — one
-    /// NVIDIA NIM (or other OpenAI-compatible host) account behind both.
-    /// The upstream key never reaches a caller — they authenticate against
-    /// *this* API, same as every other endpoint. Absent ⇒ `/api/rag/*`
-    /// answers 503, it does not half-configure.
+    /// NVIDIA NIM key for embeddings and NVIDIA answer fallback. The upstream
+    /// key never reaches a caller — they authenticate against *this* API,
+    /// same as every other endpoint. Absent ⇒ `/api/rag/*` answers 503 because
+    /// embeddings are required even when Groq is configured for chat.
     pub llm_api_key: Option<String>,
     pub llm_base_url: String,
     pub embeddings_model: String,
     pub chat_model: String,
+    /// Optional Groq chat provider. NVIDIA (`LLM_API_KEY`) remains the
+    /// embeddings provider because changing embedding models requires
+    /// rebuilding the Qdrant collection.
+    pub groq_token: Option<String>,
+    pub groq_base_url: String,
+    pub groq_chat_model: String,
+    pub groq_max_completion_tokens: u32,
     /// Ceiling applied to the answer call's `max_tokens` — a cost guard
     /// against a runaway request.
     pub llm_max_tokens: u32,
@@ -197,7 +203,20 @@ impl Config {
             embeddings_model: env::var("EMBEDDINGS_MODEL")
                 .unwrap_or_else(|_| "nvidia/nemotron-3-embed-1b".into()),
             chat_model: env::var("CHAT_MODEL")
-                .unwrap_or_else(|_| "meta/llama-3.2-11b-vision-instruct".into()),
+                .unwrap_or_else(|_| "minimaxai/minimax-m3.1-flash".into()),
+            groq_token: env::var("GROQ_TOKEN")
+                .ok()
+                .map(|v| v.trim().to_string())
+                .filter(|s| !s.is_empty()),
+            groq_base_url: env::var("GROQ_BASE_URL")
+                .unwrap_or_else(|_| "https://api.groq.com/openai/v1".into()),
+            groq_chat_model: env::var("GROQ_CHAT_MODEL")
+                .unwrap_or_else(|_| "openai/gpt-oss-120b".into()),
+            groq_max_completion_tokens: env::var("GROQ_MAX_COMPLETION_TOKENS")
+                .ok()
+                .and_then(|v| v.trim().parse().ok())
+                .filter(|n| *n > 0)
+                .unwrap_or(4096),
             llm_max_tokens: env::var("LLM_MAX_TOKENS")
                 .ok()
                 .and_then(|v| v.trim().parse().ok())
@@ -364,6 +383,10 @@ mod tests {
             llm_base_url: "https://integrate.api.nvidia.com/v1".into(),
             embeddings_model: "nvidia/nemotron-3-embed-1b".into(),
             chat_model: "meta/llama-3.2-11b-vision-instruct".into(),
+            groq_token: None,
+            groq_base_url: "https://api.groq.com/openai/v1".into(),
+            groq_chat_model: "openai/gpt-oss-120b".into(),
+            groq_max_completion_tokens: 4096,
             llm_max_tokens: 1024,
             llm_timeout_secs: 60,
             chunk_size_chars: 1200,

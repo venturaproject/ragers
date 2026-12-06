@@ -12,7 +12,7 @@ pub mod vector_store;
 
 use crate::config::Config;
 
-use answer::AnswerClient;
+use answer::{AnswerClient, Answerer};
 use embeddings::EmbeddingsClient;
 use vector_store::VectorStore;
 
@@ -26,13 +26,13 @@ use vector_store::VectorStore;
 /// `LLM_BASE_URL` lists what's currently live for your account.
 pub const EMBEDDING_DIM: u64 = 2048;
 
-/// Embeddings + chat LLM + Qdrant, bundled behind one gate: `/api/rag/*`
-/// needs all three, so [`AppState::rag`](crate::state::AppState::rag) is
-/// `None` unless every one of them is configured and Qdrant was reachable at
-/// startup — the routes then answer 503 instead of half-working.
+/// Embeddings + at least one configured chat provider + Qdrant, bundled behind
+/// one gate: `/api/rag/*` needs all of them, so [`AppState::rag`](crate::state::AppState::rag)
+/// is `None` unless NVIDIA embeddings are configured and Qdrant was reachable
+/// at startup — the routes then answer 503 instead of half-working.
 pub struct RagEngine {
     pub embeddings: EmbeddingsClient,
-    pub answerer: AnswerClient,
+    pub answerer: Answerer,
     pub vector_store: VectorStore,
     pub chunk_size: usize,
     pub chunk_overlap: usize,
@@ -55,13 +55,27 @@ impl RagEngine {
             &config.embeddings_model,
             config.llm_timeout_secs,
         )?;
-        let answerer = AnswerClient::new(
+        let nvidia_answerer = AnswerClient::new(
             &config.llm_base_url,
             &api_key,
             &config.chat_model,
             config.llm_max_tokens,
             config.llm_timeout_secs,
         )?;
+        let groq_answerer = config
+            .groq_token
+            .as_deref()
+            .map(|token| {
+                AnswerClient::groq(
+                    &config.groq_base_url,
+                    token,
+                    &config.groq_chat_model,
+                    config.groq_max_completion_tokens,
+                    config.llm_timeout_secs,
+                )
+            })
+            .transpose()?;
+        let answerer = Answerer::new(nvidia_answerer, groq_answerer);
         let vector_store =
             VectorStore::connect(&config.qdrant_url, &config.qdrant_collection, EMBEDDING_DIM)
                 .await?;

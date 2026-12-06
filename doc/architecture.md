@@ -1,9 +1,8 @@
-# Architecture and design notes
+# System architecture
 
-This document describes how the backend is currently structured and why. It is
-intended to help contributors find the right place for a change without
-mistaking this pragmatic layered design for a strict implementation of every
-DDD or Clean Architecture rule.
+This document describes the system components, RAG flows, persistence
+boundaries, and operational trade-offs. Backend and frontend implementation
+details are in [backend.md](backend.md) and [frontend.md](frontend.md).
 
 ## Backend layers
 
@@ -57,10 +56,15 @@ embedding behavior.
 
 For a question, the service embeds the query, searches Qdrant with owner and
 optional document filters, then sends the retrieved passages and question to
-the answer provider. It returns citations from the retrieved document/chunk
+the answer providers in configured order (Groq first when configured, then
+NVIDIA). Each provider has an independent circuit breaker; repeated failures
+temporarily open that provider's circuit, while a later half-open request
+probes recovery. It returns citations from the retrieved document/chunk
 identifiers. An empty retrieval produces a no-source answer rather than a
 fabricated response. Authorization is enforced at the HTTP/application edge;
 the owner filter at retrieval is an additional tenant-isolation boundary.
+Embeddings remain on NVIDIA so the vector model and Qdrant collection stay
+consistent.
 
 Tantivy is a separate in-process BM25 full-text search index. It supports the
 search use case and is not the vector index used by RAG question answering.
