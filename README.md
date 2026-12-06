@@ -125,9 +125,9 @@ cp .env.example .env
 make up
 ```
 
-- Admin UI: http://localhost:8085/admin (seed: `SEED_USER_EMAIL` /
+- Admin UI: http://localhost:8086/admin (seed: `SEED_USER_EMAIL` /
   `SEED_USER_PASSWORD` in `.env`, default `admin@rag.test` / `admin1234`)
-- API: http://localhost:8085/api/...
+- API: http://localhost:8086/api/...
 - Qdrant dashboard (optional, uncomment the port in `compose.dev.yml`):
   http://localhost:6333/dashboard
 
@@ -143,7 +143,7 @@ ones:
 |---|---|---|
 | `LLM_API_KEY` | _(unset)_ | NVIDIA NIM key for embeddings and NVIDIA answer fallback. Empty ⇒ RAG routes disabled (503). |
 | `LLM_BASE_URL` | NVIDIA's hosted NIM catalog | Embeddings and NVIDIA chat endpoint. **See [Security](#security) — this is the one to change for a strategic-sector deployment.** |
-| `EMBEDDINGS_MODEL` | `nvidia/nemotron-3-embed-1b` | 2048-dim. Changing models means recreating the Qdrant collection. |
+| `EMBEDDINGS_MODEL` | `nvidia/nemotron-3.5-embed-1b` | 2048-dim. A model change requires re-embedding every stored chunk into a separate Qdrant collection before switching to it; equal dimensions do not make vectors compatible. |
 | `CHAT_MODEL` | `minimaxai/minimax-m3.1-flash` | NVIDIA answer fallback model. |
 | `GROQ_TOKEN` | _(unset)_ | Optional Groq key. When configured, Groq is tried first for answer generation; NVIDIA is the fallback. |
 | `GROQ_BASE_URL` | `https://api.groq.com/openai/v1` | OpenAI-compatible Groq API root. |
@@ -158,15 +158,15 @@ ones:
 
 ```bash
 # Ingest a PDF (add -F redact_pii=true to strip recognised PII first)
-curl -X POST http://localhost:8085/api/rag/documents \
+curl -X POST http://localhost:8086/api/rag/documents \
   -H "x-api-key: $API_KEY" -F file=@invoice.pdf
 
 # Pull the ERP/CRM's current products + orders and index them
-curl -X POST "http://localhost:8085/api/rag/sync/erp?redact_pii=true" \
+curl -X POST "http://localhost:8086/api/rag/sync/erp?redact_pii=true" \
   -H "x-api-key: $API_KEY"
 
 # Ask a question, grounded strictly in what's indexed
-curl -X POST http://localhost:8085/api/rag/query \
+curl -X POST http://localhost:8086/api/rag/query \
   -H "x-api-key: $API_KEY" -H "Content-Type: application/json" \
   -d '{"question": "What did customer X order?", "top_k": 8}'
 ```

@@ -17,13 +17,12 @@ use embeddings::EmbeddingsClient;
 use vector_store::VectorStore;
 
 /// Dimensionality of `EMBEDDINGS_MODEL`'s output vectors. NIM's
-/// `nemotron-3-embed-1b` (the default) emits 2048-dim vectors; change this
-/// alongside `EMBEDDINGS_MODEL` if you point at a different model — Qdrant's
-/// collection is created with this size on first boot and can't be resized
-/// in place (drop the collection, or change `QDRANT_COLLECTION`, if you
-/// switch models on an existing deployment). NIM's embedding catalog turns
-/// over fast — if this model is retired too, `GET /v1/models` against your
-/// `LLM_BASE_URL` lists what's currently live for your account.
+/// `nemotron-3.5-embed-1b` (the default) emits 2048-dim vectors. Model changes
+/// require re-embedding every stored chunk into a separate collection before
+/// switching `QDRANT_COLLECTION`; vectors from different models must not be
+/// mixed even when their dimensions match. NIM's embedding catalog turns over
+/// fast — `GET /v1/models` against `LLM_BASE_URL` lists models live for the
+/// configured account.
 pub const EMBEDDING_DIM: u64 = 2048;
 
 /// Embeddings + at least one configured chat provider + Qdrant, bundled behind

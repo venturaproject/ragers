@@ -9,6 +9,7 @@ pub trait UserRepository: Send + Sync {
     async fn list(&self) -> AppResult<Vec<User>>;
     async fn find_by_id(&self, id: Uuid) -> AppResult<Option<User>>;
     async fn find_by_email(&self, email: &str) -> AppResult<Option<User>>;
+    async fn find_by_login(&self, login: &str) -> AppResult<Option<User>>;
     async fn find_by_api_key(&self, api_key: &str) -> AppResult<Option<User>>;
     async fn create(&self, user: User) -> AppResult<()>;
     async fn update(&self, user: User) -> AppResult<()>;

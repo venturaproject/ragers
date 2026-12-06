@@ -45,7 +45,7 @@ services:
   # Vector store for the RAG index (/api/rag/*). Unused if LLM_API_KEY is
   # unset; an unreachable Qdrant at that point fails the API's startup.
   qdrant:
-    image: qdrant/qdrant:v1.18.2
+    image: qdrant/qdrant:v1.20.3
     restart: unless-stopped
     volumes:
       - qdrant-data:/qdrant/storage

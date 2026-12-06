@@ -82,6 +82,21 @@ impl UserRepository for PgUserRepository {
         Ok(row.map(row_to_user))
     }
 
+    async fn find_by_login(&self, login: &str) -> AppResult<Option<User>> {
+        let login = login.trim().to_lowercase();
+        let row = sqlx::query(&format!(
+            "SELECT {COLS} FROM users \
+             WHERE lower(email) = $1 OR lower(username) = $1 \
+             ORDER BY CASE WHEN lower(email) = $1 THEN 0 ELSE 1 END \
+             LIMIT 1"
+        ))
+        .bind(login)
+        .fetch_optional(&self.pool)
+        .await
+        .map_err(map_err)?;
+        Ok(row.map(row_to_user))
+    }
+
     async fn find_by_api_key(&self, api_key: &str) -> AppResult<Option<User>> {
         let row = sqlx::query(&format!("SELECT {COLS} FROM users WHERE api_key = $1"))
             .bind(api_key)

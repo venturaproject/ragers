@@ -42,6 +42,22 @@ impl UserRepository for MemoryUserRepository {
             .map(|u| u.clone()))
     }
 
+    async fn find_by_login(&self, login: &str) -> AppResult<Option<User>> {
+        let login = login.trim().to_lowercase();
+        let users: Vec<User> = self.by_id.iter().map(|u| u.clone()).collect();
+        Ok(users
+            .iter()
+            .find(|user| user.email == login)
+            .or_else(|| {
+                users.iter().find(|user| {
+                    user.username
+                        .as_deref()
+                        .is_some_and(|username| username.trim().eq_ignore_ascii_case(&login))
+                })
+            })
+            .cloned())
+    }
+
     async fn find_by_api_key(&self, api_key: &str) -> AppResult<Option<User>> {
         Ok(self
             .by_id

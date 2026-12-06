@@ -388,7 +388,7 @@ pub fn test_config() -> Config {
         qdrant_collection: "documents_test".to_string(),
         llm_api_key: None,
         llm_base_url: "https://integrate.api.nvidia.com/v1".to_string(),
-        embeddings_model: "nvidia/nemotron-3-embed-1b".to_string(),
+        embeddings_model: "nvidia/nemotron-3.5-embed-1b".to_string(),
         chat_model: "meta/llama-3.2-11b-vision-instruct".to_string(),
         groq_token: None,
         groq_base_url: "https://api.groq.com/openai/v1".to_string(),

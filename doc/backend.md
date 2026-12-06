@@ -33,8 +33,19 @@ See [`.env.example`](../.env.example). Keep provider keys server-side:
   fallback.
 - `GROQ_TOKEN`, `GROQ_BASE_URL`, and `GROQ_CHAT_MODEL` enable Groq-first
   generation.
-- The Qdrant collection uses the configured embedding model's dimensions.
-  Changing that model requires a new collection or a planned reindex.
+- The default embedding model is NVIDIA `nvidia/nemotron-3.5-embed-1b`
+  (2048 dimensions). Changing embedding models requires re-embedding every
+  stored chunk into a separate Qdrant collection, validating its point count,
+  and only then switching `QDRANT_COLLECTION`. Equal vector dimensions do not
+  make vectors from different models compatible; retain the old collection
+  until the new index has been verified.
+
+For a deployment migration, back up PostgreSQL and Qdrant first. Re-embed the
+stored text of every `ready` document into a newly named collection, preserving
+each chunk ID and its `owner`/`document_id` payload. Confirm the new collection
+has one point per stored ready chunk, then set `EMBEDDINGS_MODEL` and
+`QDRANT_COLLECTION` together and restart the API. Keep the old collection for
+rollback; do not delete it until retrieval has been validated.
 
 The API never returns upstream credentials to a caller. Do not log tokens or
 include them in tests or fixtures.

@@ -9,6 +9,8 @@
     "preview": "vite preview",
     "lint": "oxlint src",
     "lint:fix": "oxlint src --fix",
+    "format": "oxfmt src",
+    "format:check": "oxfmt --check src",
     "tsc": "tsc --noEmit"
   },
   "devDependencies": {
@@ -21,6 +23,7 @@
     "@vitejs/plugin-react": "^6.1.2",
     "axios": "^1.20.0",
     "concurrently": "^10.0.6",
+    "oxfmt": "0.81.0",
     "oxlint": "^1.75.0",
     "postcss": "^8.5.31",
     "react": "^19.2.3",

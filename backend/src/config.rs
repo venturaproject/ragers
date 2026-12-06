@@ -193,7 +193,8 @@ impl Config {
                 _ => !production,
             },
             qdrant_url: env::var("QDRANT_URL").unwrap_or_else(|_| "http://qdrant:6334".into()),
-            qdrant_collection: env::var("QDRANT_COLLECTION").unwrap_or_else(|_| "documents".into()),
+            qdrant_collection: env::var("QDRANT_COLLECTION")
+                .unwrap_or_else(|_| "documents_nemotron_35_embed_1b".into()),
             llm_api_key: env::var("LLM_API_KEY")
                 .ok()
                 .map(|v| v.trim().to_string())
@@ -201,7 +202,7 @@ impl Config {
             llm_base_url: env::var("LLM_BASE_URL")
                 .unwrap_or_else(|_| "https://integrate.api.nvidia.com/v1".into()),
             embeddings_model: env::var("EMBEDDINGS_MODEL")
-                .unwrap_or_else(|_| "nvidia/nemotron-3-embed-1b".into()),
+                .unwrap_or_else(|_| "nvidia/nemotron-3.5-embed-1b".into()),
             chat_model: env::var("CHAT_MODEL")
                 .unwrap_or_else(|_| "minimaxai/minimax-m3.1-flash".into()),
             groq_token: env::var("GROQ_TOKEN")
@@ -381,7 +382,7 @@ mod tests {
             qdrant_collection: "documents".into(),
             llm_api_key: None,
             llm_base_url: "https://integrate.api.nvidia.com/v1".into(),
-            embeddings_model: "nvidia/nemotron-3-embed-1b".into(),
+            embeddings_model: "nvidia/nemotron-3.5-embed-1b".into(),
             chat_model: "meta/llama-3.2-11b-vision-instruct".into(),
             groq_token: None,
             groq_base_url: "https://api.groq.com/openai/v1".into(),

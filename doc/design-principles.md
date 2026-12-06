@@ -23,8 +23,9 @@ validate/extract requests and translate results; RAG orchestration belongs in
   part of the tenant-isolation boundary.
 - External providers are server-side integrations. Never expose their API keys
   to the browser or caller.
-- Embedding model changes require deliberate Qdrant collection migration or
-  recreation; do not silently mix vector spaces.
+- Embedding model changes require re-embedding stored chunk text into a
+  separate Qdrant collection, validating the new index, then switching to it.
+  Do not silently mix vector spaces, even if dimensions match.
 
 ## Reliability and failure behavior
 

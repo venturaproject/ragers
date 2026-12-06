@@ -33,7 +33,7 @@ impl AuthService {
     pub async fn login(&self, email: &str, password: &str) -> AppResult<(User, String)> {
         let user = self
             .users
-            .find_by_email(&email.trim().to_lowercase())
+            .find_by_login(&email.trim().to_lowercase())
             .await?;
 
         // Always run a verification (against a dummy hash when the user is

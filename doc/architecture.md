@@ -63,8 +63,11 @@ probes recovery. It returns citations from the retrieved document/chunk
 identifiers. An empty retrieval produces a no-source answer rather than a
 fabricated response. Authorization is enforced at the HTTP/application edge;
 the owner filter at retrieval is an additional tenant-isolation boundary.
-Embeddings remain on NVIDIA so the vector model and Qdrant collection stay
-consistent.
+Embeddings remain on NVIDIA. The configured model must match every vector in
+the active Qdrant collection. For a model change, re-embed stored chunk text
+into a separate collection, verify completeness, and switch the collection
+only after validation; equal dimensions do not make model vector spaces
+compatible.
 
 Tantivy is a separate in-process BM25 full-text search index. It supports the
 search use case and is not the vector index used by RAG question answering.

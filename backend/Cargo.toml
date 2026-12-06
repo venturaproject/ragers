@@ -45,7 +45,7 @@ reqwest = { version = "0.12", default-features = false, features = ["json", "rus
 redis = { version = "0.27", default-features = false, features = ["tokio-comp", "connection-manager", "script"] }
 
 # Vector store for the RAG index.
-qdrant-client = "1"
+qdrant-client = "=1.20.0"
 
 utoipa        = { version = "5", features = ["axum_extras", "chrono", "uuid"] }
 utoipa-scalar = { version = "0.3", features = ["axum"] }

@@ -1,7 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
-  <rect width="1024" height="1024" rx="200" fill="#6366f1"/>
-  <!-- R letter -->
-  <text x="330" y="680" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="580" font-weight="800" fill="white">R</text>
-  <!-- Lightning bolt -->
-  <polygon points="660,120 580,460 640,460 540,900 760,500 680,500 780,120" fill="#fbbf24" opacity="0.95"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#090d24"/>
+  <g stroke="#38bdf8" stroke-linecap="round" stroke-width="4">
+    <path d="M32 32 14 15M32 32 50 15M32 32 10 32M32 32 54 32M32 32 14 49M32 32 50 49"/>
+  </g>
+  <g fill="#1688e8" stroke="#7dd3fc" stroke-width="2">
+    <circle cx="14" cy="15" r="5"/>
+    <circle cx="50" cy="15" r="5"/>
+    <circle cx="10" cy="32" r="5"/>
+    <circle cx="54" cy="32" r="5"/>
+    <circle cx="14" cy="49" r="5"/>
+    <circle cx="50" cy="49" r="5"/>
+  </g>
+  <circle cx="32" cy="32" r="7" fill="#8b5cf6" stroke="#c4b5fd" stroke-width="2"/>
 </svg>

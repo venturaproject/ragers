@@ -16,7 +16,7 @@ import RagersLogo from '../ragers-logo'
 export const sidebarData: SidebarData = {
   teams: [
     {
-      name: 'RAG API',
+      name: 'Ragers',
       logo: RagersLogo,
       plan: 'Retrieval-Augmented Generation',
     },

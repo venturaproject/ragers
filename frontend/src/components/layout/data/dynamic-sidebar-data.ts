@@ -20,7 +20,7 @@ export const DynamicSidebarData = () => {
   const sidebarData: SidebarData = {
     teams: [
       {
-        name: 'RAG API',
+        name: 'Ragers',
         logo: RagersLogo,
         plan: 'Retrieval-Augmented Generation',
       },
@@ -104,7 +104,7 @@ export const DynamicSidebarData = () => {
         ],
       },
     ],
-  };
+  }
 
-  return sidebarData;
-};
+  return sidebarData
+}

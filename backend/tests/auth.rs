@@ -68,6 +68,16 @@ async fn full_login_me_logout_cycle() {
 }
 
 #[tokio::test]
+async fn login_accepts_username() {
+    let mut app = TestApp::new();
+
+    let login = app.login("admin", "secret12345").await;
+
+    assert_eq!(login.status, StatusCode::OK);
+    assert_eq!(login.json["user"]["email"], "admin@rag.test");
+}
+
+#[tokio::test]
 async fn login_is_rate_limited_per_ip() {
     let mut app = TestApp::new();
     // test_config sets AUTH_RATE_LIMIT to 5/60.

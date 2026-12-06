@@ -1,33 +1,23 @@
-import { useState, useEffect } from 'react';
-import { useTheme } from '@/context/theme-context';
-
-const RagersLogo = ({ className = '', isCollapsed = false }) => {
-  const { theme } = useTheme();
-
-  const getLogoSrc = (currentTheme: string, collapsed: boolean) => {
-    let effective = currentTheme;
-    if (currentTheme === 'system') {
-      effective = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    const isDark = effective === 'dark';
-    return collapsed
-      ? (isDark ? '/logo-ragers-compact-dark.svg' : '/logo-ragers-compact-light.svg')
-      : (isDark ? '/logo-ragers-dark.svg' : '/logo-ragers-light.svg');
-  };
-
-  const [logoSrc, setLogoSrc] = useState(() => getLogoSrc(theme, isCollapsed));
-
-  useEffect(() => {
-    setLogoSrc(getLogoSrc(theme, isCollapsed));
-  }, [theme, isCollapsed]);
-
+const RagersLogo = ({
+  className = '',
+  isCollapsed = false,
+}: {
+  className?: string
+  isCollapsed?: boolean
+}) => {
   return (
-    <img
-      src={logoSrc}
-      alt="Ragers"
-      className={`${isCollapsed ? 'h-10 w-auto max-w-[48px]' : 'h-9 w-auto max-w-full'} ${className}`}
-    />
-  );
-};
+    <div
+      className={`flex items-center gap-2 ${isCollapsed ? 'justify-center' : 'justify-start pl-3'} ${className}`}
+      aria-label="Ragers"
+    >
+      <img src="/ragers-network-mark.svg" alt="" className="h-8 w-8 shrink-0" />
+      {!isCollapsed && (
+        <span className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+          ragers
+        </span>
+      )}
+    </div>
+  )
+}
 
-export default RagersLogo;
+export default RagersLogo

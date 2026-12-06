@@ -23,7 +23,12 @@ The frontend uses pnpm:
 ```bash
 pnpm tsc --noEmit
 pnpm lint
+pnpm format:check
 pnpm build
 ```
+
+`pnpm format:check` currently reports pre-existing formatting drift across the
+legacy frontend source. Format files intentionally with `pnpm format`; avoid
+mass reformatting unrelated code as part of a focused change.
 
 See the root [README](../README.md) for Docker Compose development commands.
