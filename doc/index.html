@@ -3,137 +3,148 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100d19">
-  <meta name="description" content="Ragers is an open-source Rust and React enterprise RAG boilerplate for grounded answers, secure knowledge retrieval, and multi-tenant applications.">
-  <meta property="og:title" content="Ragers — Grounded answers. Knowledge under control.">
-  <meta property="og:description" content="An enterprise-ready RAG starter built with Rust, React, Qdrant, and PostgreSQL.">
+  <meta name="theme-color" content="#091522">
+  <meta name="description" content="Ragers is a self-hosted, distributed RAG application stack for secure knowledge ingestion, retrieval, and cited answers.">
+  <meta property="og:title" content="Ragers — A distributed RAG workspace">
+  <meta property="og:description" content="A self-hosted knowledge application stack with Rust, React, PostgreSQL, Qdrant, and model APIs.">
   <meta property="og:type" content="website">
-  <title>Ragers — Grounded answers. Knowledge under control.</title>
+  <title>Ragers — A distributed RAG workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #100d19;
-      --panel: #181422;
-      --panel-raised: #201a30;
-      --line: #332a46;
-      --text: #f5f1ff;
-      --muted: #aaa1ba;
-      --accent: #b59aff;
-      --accent-strong: #9d76ff;
-      --accent-soft: #d1bdff;
-      --terminal: #0c0a13;
+      --bg: #091522;
+      --panel: #0e1e2e;
+      --panel-raised: #13283b;
+      --line: #244057;
+      --text: #eff8ff;
+      --muted: #9db1c1;
+      --accent: #55d5ed;
+      --accent-strong: #00afd0;
+      --accent-soft: #a4eff8;
       --mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --sans: Manrope, ui-sans-serif, system-ui, sans-serif;
     }
     [data-theme="light"] {
       color-scheme: light;
-      --bg: #f8f6fc;
+      --bg: #f3f8fb;
       --panel: #fff;
-      --panel-raised: #f0ebfa;
-      --line: #ded6ed;
-      --text: #211a2e;
-      --muted: #6f667e;
-      --accent: #7045c7;
-      --accent-strong: #6035b5;
-      --accent-soft: #4d2c91;
-      --terminal: #211b2c;
+      --panel-raised: #e8f2f7;
+      --line: #c9dce6;
+      --text: #102b3b;
+      --muted: #536e7e;
+      --accent: #008ca8;
+      --accent-strong: #00758c;
+      --accent-soft: #075d70;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; }
-    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
     .skip-link { position: absolute; top: -50px; left: 16px; z-index: 5; padding: 10px 14px; background: var(--accent); color: var(--bg); border-radius: 5px; }
     .skip-link:focus { top: 12px; }
     header { height: 76px; border-bottom: 1px solid var(--line); display: flex; align-items: center; }
     .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { font: 500 19px var(--mono); letter-spacing: -1px; }
     .brand-mark { color: var(--accent); }
-    .links { display: flex; align-items: center; gap: 20px; color: var(--muted); font-size: 12px; }
+    .links { display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: 12px; }
     .links a:hover, footer a:hover { color: var(--accent); }
-    .github-link { padding: 9px 13px; border: 1px solid var(--line); border-radius: 5px; color: var(--text); }
-    .theme-toggle { padding: 8px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); color: var(--text); font: 11px var(--mono); cursor: pointer; }
-    .theme-toggle:hover { border-color: var(--accent); }
-    .hero { position: relative; overflow: hidden; padding: 100px 0 84px; }
-    .hero::after { content: ""; position: absolute; width: 560px; height: 560px; right: -100px; top: -100px; pointer-events: none; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent), transparent 68%); }
-    .hero-inner { position: relative; z-index: 1; }
-    .eyebrow, .kicker { display: flex; align-items: center; gap: 10px; color: var(--accent); font: 11px var(--mono); letter-spacing: 1.6px; text-transform: uppercase; }
-    .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--accent); }
-    h1 { max-width: 900px; margin: 25px 0 22px; font-size: clamp(54px, 8vw, 92px); font-weight: 600; line-height: .99; letter-spacing: -.075em; }
+    .github-link, .theme-toggle { padding: 8px 11px; border: 1px solid var(--line); border-radius: 5px; color: var(--text); }
+    .theme-toggle { background: var(--panel); font: 11px var(--mono); cursor: pointer; }
+    .theme-toggle:hover, .github-link:hover { border-color: var(--accent); }
+    .language-switcher { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 5px; }
+    .language-switcher button { border: 0; border-radius: 3px; padding: 5px 7px; background: transparent; color: var(--muted); font: 10px var(--mono); cursor: pointer; }
+    .language-switcher button[aria-pressed="true"] { background: var(--panel-raised); color: var(--accent); }
+    .hero { position: relative; overflow: hidden; padding: 76px 0 64px; }
+    .hero::after { content: ""; position: absolute; width: 580px; height: 580px; right: -170px; top: -220px; pointer-events: none; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 15%, transparent), transparent 68%); }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 42px; }
+    .eyebrow, .kicker { display: flex; align-items: center; gap: 10px; color: var(--accent); font: 10px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--accent); }
+    h1 { max-width: 700px; margin: 22px 0 18px; font-size: clamp(46px, 6.3vw, 76px); font-weight: 600; line-height: 1.02; letter-spacing: -.075em; }
     h1 span { color: var(--accent); }
-    .lead { max-width: 620px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.85; }
-    .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 30px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; border-radius: 5px; font-size: 12px; font-weight: 800; transition: transform .15s ease, filter .15s ease; }
-    .button:hover { transform: translateY(-1px); }
-    .primary { background: var(--accent); color: #160f24; }
-    .secondary { border: 1px solid var(--line); color: var(--text); }
-    .secondary:hover { border-color: var(--accent); }
-    .terminal { max-width: 720px; margin-top: 58px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--terminal); box-shadow: 0 22px 80px #0004; }
-    .termbar { display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border-bottom: 1px solid #ffffff16; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #655d70; }
-    .termname { margin-left: 8px; color: #aaa1ba; font: 10px var(--mono); }
-    .termcontent { padding: 20px 22px; color: #e9e1f7; font: 12px/2 var(--mono); overflow-x: auto; }
-    .prompt { color: #c4a8ff; }
-    .comment { color: #9388a4; }
-    .strip { padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .strip .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 22px; color: var(--muted); font: 10px var(--mono); letter-spacing: .8px; text-transform: uppercase; }
+    .lead { max-width: 590px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 15px; border: 1px solid var(--line); border-radius: 5px; font-size: 11px; font-weight: 800; transition: transform .15s ease, border-color .15s ease; }
+    .button:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .primary { border-color: var(--accent); background: var(--accent); color: #06202b; }
+    .primary:hover { background: var(--accent-soft); }
+    .hero-image { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 24px 75px #0005; }
+    .strip { padding: 17px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .strip .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 13px 20px; color: var(--muted); font: 10px var(--mono); letter-spacing: .6px; text-transform: uppercase; }
     .strip strong { color: var(--text); font-weight: 500; }
-    section.content { padding: 86px 0; }
-    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 30px; }
-    h2 { margin: 12px 0 0; font-size: clamp(32px, 4vw, 48px); font-weight: 600; line-height: 1.1; letter-spacing: -.06em; }
-    .section-note { max-width: 330px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .card { min-height: 180px; padding: 22px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
-    .card-index { margin-bottom: 25px; color: var(--accent); font: 11px var(--mono); }
-    .card h3 { margin: 0 0 8px; font-size: 14px; }
-    .card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
-    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-    .flow-step { position: relative; min-height: 122px; padding: 17px 15px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
-    .flow-step:not(:last-child)::after { content: "→"; position: absolute; top: 43px; right: -12px; z-index: 1; color: var(--accent); font: 18px var(--mono); }
-    .flow-no { color: var(--accent); font: 10px var(--mono); }
-    .flow-step h3 { margin: 15px 0 5px; font-size: 12px; }
-    .flow-step p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
-    .note { margin-top: 16px; padding: 15px 17px; border-left: 2px solid var(--accent); background: var(--panel); color: var(--muted); font-size: 11px; line-height: 1.8; }
-    .note strong { color: var(--text); }
-    .install { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); }
-    .install p { margin: 0 0 9px; color: var(--muted); font-size: 11px; }
-    .install code { color: var(--accent); font: 11px var(--mono); overflow-wrap: anywhere; }
-    .copy { flex: 0 0 auto; padding: 9px 12px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--text); font: 10px var(--mono); cursor: pointer; }
-    .copy:hover { border-color: var(--accent); }
-    .docs-row { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 20px; color: var(--muted); font-size: 11px; }
-    .docs-row a { color: var(--accent); }
-    footer { padding: 22px 0; border-top: 1px solid var(--line); color: var(--muted); font: 10px var(--mono); }
-    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px; }
-    @media (max-width: 760px) {
-      .wrap { width: min(100% - 36px, 1120px); }
-      .links { gap: 12px; }
-      .links > a:first-child { display: none; }
-      .hero { padding: 76px 0 64px; }
-      h1 { font-size: clamp(52px, 12vw, 70px); }
-      .lead { font-size: 14px; }
-      .terminal { margin-top: 42px; }
-      .strip .wrap { justify-content: flex-start; gap: 12px 20px; }
-      .section-head { display: block; }
-      .section-note { margin-top: 15px; }
-      .grid { grid-template-columns: repeat(2, 1fr); }
-      .flow { grid-template-columns: 1fr; }
-      .flow-step { min-height: 0; }
-      .flow-step:not(:last-child)::after { content: "↓"; top: auto; right: 16px; bottom: -17px; }
+    section.content { padding: 76px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 25px; }
+    h2 { margin: 11px 0 0; font-size: clamp(30px, 4vw, 46px); font-weight: 600; line-height: 1.1; letter-spacing: -.06em; }
+    .section-note { max-width: 390px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.85; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+    .card { min-height: 158px; padding: 20px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+    .card-index { margin-bottom: 18px; color: var(--accent); font: 10px var(--mono); letter-spacing: .5px; }
+    .card h3 { margin: 0 0 7px; font-size: 13px; }
+    .card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
+    .platform { padding-top: 0 !important; }
+    .topology { display: grid; grid-template-columns: 1fr 1.2fr 1.4fr; gap: 12px; align-items: stretch; }
+    .topology-column { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+    .topology-label { margin: 0 0 2px; color: var(--muted); font: 9px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; }
+    .node { position: relative; padding: 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+    .node strong { display: block; margin-bottom: 4px; font-size: 11px; }
+    .node span { color: var(--muted); font-size: 9px; line-height: 1.6; }
+    .node.accent { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: var(--panel-raised); }
+    .node.accent strong { color: var(--accent); }
+    .connector { display: flex; align-items: center; justify-content: center; color: var(--accent); font: 18px var(--mono); }
+    .topology-data { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .topology-data .node { min-height: 83px; }
+    .topology-note { margin-top: 13px; padding: 13px 15px; border-left: 2px solid var(--accent); background: var(--panel); color: var(--muted); font-size: 10px; line-height: 1.8; }
+    .topology-note strong { color: var(--text); }
+    .deployment { padding-top: 0 !important; }
+    .deployment-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); }
+    .deployment-panel h3 { margin: 0 0 9px; font-size: 14px; }
+    .deployment-panel p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.85; }
+    .service-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; align-content: center; }
+    .service { padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; color: var(--text); font: 9px var(--mono); }
+    .service span { color: var(--accent); }
+    .docs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .doc-link { display: block; min-height: 95px; padding: 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+    .doc-link:hover { border-color: var(--accent); }
+    .doc-link strong { display: block; margin-bottom: 6px; font-size: 11px; }
+    .doc-link span { color: var(--muted); font-size: 9px; line-height: 1.7; }
+    footer { padding: 20px 0; border-top: 1px solid var(--line); color: var(--muted); font: 9px var(--mono); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-image { max-width: 760px; }
+      .topology { grid-template-columns: 1fr; }
+      .connector { min-height: 15px; transform: rotate(90deg); }
+      .topology-column:first-child, .topology-column:nth-child(3) { display: grid; grid-template-columns: repeat(2, 1fr); }
+      .topology-column:first-child .topology-label, .topology-column:nth-child(3) .topology-label { grid-column: 1 / -1; }
     }
-    @media (max-width: 500px) {
-      .wrap { width: min(100% - 30px, 1120px); }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 32px, 1160px); }
+      header { height: auto; min-height: 68px; }
+      .nav { gap: 10px; }
       .links { gap: 8px; }
-      .links a[href="#architecture"] { display: none; }
-      .github-link { padding: 8px 9px; }
-      .theme-toggle { padding: 7px; }
-      .grid { grid-template-columns: 1fr; }
-      .card { min-height: auto; }
-      .card-index { margin-bottom: 17px; }
-      .install { align-items: flex-start; flex-direction: column; }
+      .links > a:not(.github-link) { display: none; }
+      .hero { padding: 54px 0 44px; }
+      h1 { font-size: clamp(44px, 12vw, 62px); }
+      .lead { font-size: 12px; }
+      .strip .wrap { justify-content: flex-start; }
+      section.content { padding: 58px 0; }
+      .section-head { display: block; }
+      .section-note { margin-top: 13px; }
+      .grid, .docs { grid-template-columns: repeat(2, 1fr); }
+      .deployment-panel { grid-template-columns: 1fr; padding: 18px; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: min(100% - 26px, 1160px); }
+      .brand { font-size: 16px; }
+      .github-link, .theme-toggle { padding: 7px; font-size: 9px; }
+      .language-switcher button { padding: 5px; }
+      .grid, .docs, .topology-column:first-child, .topology-column:nth-child(3) { grid-template-columns: 1fr; }
+      .topology-column:first-child .topology-label, .topology-column:nth-child(3) .topology-label { grid-column: auto; }
+      .service-list, .topology-data { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -142,133 +153,324 @@
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <header>
-    <nav class="wrap nav" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Ragers home">ragers<span class="brand-mark">{ }</span></a>
+    <nav class="wrap nav" aria-label="Main navigation" data-i18n-aria-label="nav.label">
+      <a class="brand" href="#top" aria-label="Ragers home" data-i18n-aria-label="brand.home">ragers<span class="brand-mark">{ }</span></a>
       <div class="links">
-        <a href="#features">Features</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#quickstart">Quick start</a>
+        <a href="#features" data-i18n="nav.features">Capabilities</a>
+        <a href="#platform" data-i18n="nav.platform">Platform</a>
+        <a href="#docs" data-i18n="nav.docs">Docs</a>
+        <div class="language-switcher" id="language-switcher" role="group" aria-label="Language">
+          <button type="button" data-language="es" aria-pressed="false">ES</button>
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+        </div>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">☼ Light</button>
         <a class="github-link" href="https://github.com/venturaproject/ragers">GitHub ↗</a>
       </div>
     </nav>
   </header>
-
   <main id="main">
-    <div id="top" class="hero">
-      <div class="wrap hero-inner">
-        <div class="eyebrow">Open-source enterprise RAG boilerplate</div>
-        <h1>Grounded answers.<br><span>Knowledge under control.</span></h1>
-        <p class="lead">A practical starting point for secure, multi-tenant knowledge applications. Ingest PDFs and business data, retrieve the right sources, and answer with citations — powered by Rust, React, and Qdrant.</p>
-        <div class="actions">
-          <a class="button primary" href="#quickstart">Get started <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="https://github.com/venturaproject/ragers#readme">Explore the README</a>
-        </div>
-        <div class="terminal" aria-label="Quick-start terminal commands">
-          <div class="termbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="termname">run locally</span></div>
-          <div class="termcontent">
-            <div><span class="prompt">$</span> git clone https://github.com/venturaproject/ragers.git</div>
-            <div><span class="prompt">$</span> cd ragers &amp;&amp; cp .env.example .env</div>
-            <div><span class="prompt">$</span> make up</div>
-            <div><span class="comment"># open http://localhost:8085/admin</span></div>
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow" data-i18n="hero.eyebrow">Self-hosted · distributed RAG stack</div>
+          <h1 data-i18n-html="hero.title">Grounded answers.<br><span>Knowledge under your control.</span></h1>
+          <p class="lead" data-i18n="hero.description">Ragers is an open-source foundation for building secure knowledge applications: ingest PDFs and business data, retrieve authorized sources, and return cited answers. A distributed application stack—not a CLI installer.</p>
+          <div class="actions">
+            <a class="button primary" href="#platform" data-i18n="hero.platform">Explore the platform ↓</a>
+            <a class="button" href="https://github.com/venturaproject/ragers#readme" data-i18n="hero.readme">Project overview ↗</a>
           </div>
         </div>
+        <img class="hero-image" src="ragers-readme-banner.png" alt="Ragers knowledge workspace showing document ingestion, Qdrant retrieval, and cited answers" data-i18n-alt="hero.imageAlt">
       </div>
-    </div>
-
-    <div class="strip" aria-label="Technology highlights">
+    </section>
+    <div class="strip" aria-label="Technology stack" data-i18n-aria-label="stack.label">
       <div class="wrap">
-        <span><strong>Rust + Axum</strong> · API</span>
-        <span><strong>React</strong> · admin UI</span>
-        <span><strong>Qdrant</strong> · vector retrieval</span>
-        <span><strong>PostgreSQL</strong> · persistence</span>
-        <span><strong>Open source</strong> · MIT</span>
+        <span><strong>API</strong> · Rust / Axum</span>
+        <span><strong>Admin</strong> · React</span>
+        <span><strong>Vectors</strong> · Qdrant</span>
+        <span><strong>Data</strong> · PostgreSQL</span>
+        <span><strong>Inference</strong> · NVIDIA / Groq</span>
       </div>
     </div>
-
     <section class="content" id="features">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="kicker">Built for real workflows</div><h2>From raw data<br>to cited answers.</h2></div>
-          <p class="section-note">A full-stack foundation for building retrieval-augmented applications, with the security and operational pieces already connected.</p>
+          <div><div class="kicker" data-i18n="features.kicker">A system, not a single binary</div><h2 data-i18n-html="features.title">Knowledge in.<br>Evidence-backed answers out.</h2></div>
+          <p class="section-note" data-i18n="features.description">Connect document ingestion, vector retrieval, a secure API, and model providers as one deployable environment.</p>
         </div>
         <div class="grid">
-          <article class="card"><div class="card-index">01 / INGEST</div><h3>Bring your knowledge in</h3><p>Extract text from PDFs or sync ERP/CRM records through a shared chunking and embedding pipeline.</p></article>
-          <article class="card"><div class="card-index">02 / RETRIEVE</div><h3>Find relevant sources</h3><p>Use Qdrant vector search with tenant and document filters to keep retrieval scoped to authorized data.</p></article>
-          <article class="card"><div class="card-index">03 / ANSWER</div><h3>Ground every response</h3><p>Generate answers from retrieved content, with inline citations and a clear response when no source matches.</p></article>
-          <article class="card"><div class="card-index">04 / SECURE</div><h3>Control access</h3><p>Combine sessions, API keys, RBAC, OAuth2 scopes, rate limits, and per-client AI usage quotas.</p></article>
-          <article class="card"><div class="card-index">05 / OPERATE</div><h3>See what happened</h3><p>Track document status and errors, persist chat threads, and run with Docker Compose in development or production.</p></article>
-          <article class="card"><div class="card-index">06 / EXTEND</div><h3>Make it your own</h3><p>Layered Rust backend, swappable repositories, OpenAPI docs, and a React admin UI ready to customize.</p></article>
+          <article class="card"><div class="card-index" data-i18n="features.ingest.number">01 / INGEST</div><h3 data-i18n="features.ingest.title">Bring in knowledge</h3><p data-i18n="features.ingest.text">Extract text from PDFs or sync structured ERP/CRM records through the same chunking and embedding pipeline.</p></article>
+          <article class="card"><div class="card-index" data-i18n="features.retrieve.number">02 / RETRIEVE</div><h3 data-i18n="features.retrieve.title">Find authorized sources</h3><p data-i18n="features.retrieve.text">Search Qdrant with owner and document filters so each query retrieves only permitted content.</p></article>
+          <article class="card"><div class="card-index" data-i18n="features.answer.number">03 / ANSWER</div><h3 data-i18n="features.answer.title">Return cited answers</h3><p data-i18n="features.answer.text">Ground generation in retrieved passages, cite the sources, and say when the index has no answer.</p></article>
+          <article class="card"><div class="card-index" data-i18n="features.tenant.number">04 / ISOLATE</div><h3 data-i18n="features.tenant.title">Keep tenants separate</h3><p data-i18n="features.tenant.text">Apply authentication, RBAC, OAuth scopes, and tenant filters across protected workflows.</p></article>
+          <article class="card"><div class="card-index" data-i18n="features.providers.number">05 / FAIL OVER</div><h3 data-i18n="features.providers.title">Recover across providers</h3><p data-i18n="features.providers.text">Use Groq for chat with an NVIDIA fallback and independent circuit breakers; embeddings remain on NVIDIA.</p></article>
+          <article class="card"><div class="card-index" data-i18n="features.deploy.number">06 / OPERATE</div><h3 data-i18n="features.deploy.title">Run coordinated services</h3><p data-i18n="features.deploy.text">Use Docker Compose to coordinate the API, web app, PostgreSQL, Qdrant, Redis, and ERP simulator.</p></article>
         </div>
       </div>
     </section>
-
-    <section class="content" id="architecture" style="padding-top: 0">
+    <section class="content platform" id="platform">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="kicker">A simple, explicit pipeline</div><h2>Your sources in.<br>Evidence out.</h2></div>
-          <p class="section-note">The same ingestion path handles files and structured external data. Answers are independently grounded in retrieved sources.</p>
+          <div><div class="kicker" data-i18n="platform.kicker">Distributed by design</div><h2 data-i18n="platform.title">Services with clear roles.</h2></div>
+          <p class="section-note" data-i18n="platform.description">The browser, API, databases, vector store, source system, and inference APIs communicate across explicit boundaries.</p>
         </div>
-        <div class="flow" aria-label="RAG process">
-          <article class="flow-step"><div class="flow-no">01</div><h3>PDF / ERP</h3><p>Upload a document or sync business records.</p></article>
-          <article class="flow-step"><div class="flow-no">02</div><h3>Extract &amp; chunk</h3><p>Optionally redact PII, then split text into overlapping chunks.</p></article>
-          <article class="flow-step"><div class="flow-no">03</div><h3>Embed &amp; index</h3><p>Create embeddings and store vectors and payloads in Qdrant.</p></article>
-          <article class="flow-step"><div class="flow-no">04</div><h3>Retrieve</h3><p>Embed the question and find authorized, relevant chunks.</p></article>
-          <article class="flow-step"><div class="flow-no">05</div><h3>Answer with sources</h3><p>Generate a grounded response with citations.</p></article>
+        <div class="topology" role="img" aria-label="Ragers distributed application architecture" data-i18n-aria-label="platform.diagram">
+          <div class="topology-column">
+            <p class="topology-label" data-i18n="platform.clients">Clients</p>
+            <div class="node"><strong data-i18n="platform.browser">Browser / Admin UI</strong><span data-i18n="platform.browser.text">React application</span></div>
+            <div class="node"><strong data-i18n="platform.apiClient">External API clients</strong><span data-i18n="platform.apiClient.text">OAuth2 and scoped API access</span></div>
+          </div>
+          <div class="connector" aria-hidden="true">→</div>
+          <div class="topology-column">
+            <p class="topology-label" data-i18n="platform.application">Application services</p>
+            <div class="node accent"><strong data-i18n="platform.backend">Ragers API · Rust / Axum</strong><span data-i18n="platform.backend.text">Auth, ingestion, retrieval, chat, and orchestration</span></div>
+            <div class="node"><strong data-i18n="platform.source">ERP / CRM source</strong><span data-i18n="platform.source.text">Separate read-only data source</span></div>
+          </div>
+          <div class="connector" aria-hidden="true">→</div>
+          <div class="topology-column">
+            <p class="topology-label" data-i18n="platform.dependencies">Data &amp; inference services</p>
+            <div class="topology-data">
+              <div class="node"><strong>PostgreSQL</strong><span data-i18n="platform.postgres">Application records and metadata</span></div>
+              <div class="node"><strong>Qdrant</strong><span data-i18n="platform.qdrant">Tenant-scoped vector search</span></div>
+              <div class="node"><strong>Redis</strong><span data-i18n="platform.redis">Optional shared rate limits</span></div>
+              <div class="node"><strong data-i18n="platform.models">NVIDIA / Groq APIs</strong><span data-i18n="platform.models.text">Embeddings and answer generation</span></div>
+            </div>
+          </div>
         </div>
-        <div class="note"><strong>Designed for isolation.</strong> Authorization and OAuth scopes guard the API; owner and document filters constrain retrieval. Chat history is saved for the user but is not fed back into the answer prompt.</div>
+        <div class="topology-note"><strong data-i18n="platform.note.title">One environment, multiple services.</strong> <span data-i18n="platform.note.text">Compose provides the local service network; production deployments can replace each dependency with managed or self-hosted equivalents.</span></div>
       </div>
     </section>
-
-    <section class="content" id="quickstart" style="padding-top: 0">
+    <section class="content deployment" id="deployment">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="kicker">Up and running</div><h2>Start building.</h2></div>
-          <p class="section-note">Docker Compose starts the development stack. Configure NVIDIA credentials for embeddings and optionally Groq for chat failover.</p>
+          <div><div class="kicker" data-i18n="deployment.kicker">Deployment model</div><h2 data-i18n="deployment.title">Configure the environment.</h2></div>
+          <p class="section-note" data-i18n="deployment.description">There is no Ragers CLI installer. Docker Compose orchestrates the development services; production can use the same boundaries with managed infrastructure.</p>
         </div>
-        <div class="install">
-          <div><p>Clone, configure, and start</p><code id="quickstart-command">git clone https://github.com/venturaproject/ragers.git &amp;&amp; cd ragers &amp;&amp; cp .env.example .env &amp;&amp; make up</code></div>
-          <button class="copy" id="copy-command" type="button">Copy command</button>
+        <div class="deployment-panel">
+          <div>
+            <h3 data-i18n="deployment.panel.title">Local development stack</h3>
+            <p data-i18n="deployment.panel.text">Set server-side credentials and service configuration in `.env`, then start the Compose environment. NVIDIA is required for embeddings; Groq is optional for chat failover. Provider keys never belong in the browser app.</p>
+            <div class="actions"><a class="button primary" href="https://github.com/venturaproject/ragers#quick-start-dev" data-i18n="deployment.setup">Read setup guide ↗</a><a class="button" href="https://github.com/venturaproject/ragers#configuration" data-i18n="deployment.config">Configuration ↗</a></div>
+          </div>
+          <div class="service-list" aria-label="Compose services" data-i18n-aria-label="deployment.services">
+            <div class="service"><span>01</span> · API</div>
+            <div class="service"><span>02</span> · React admin</div>
+            <div class="service"><span>03</span> · PostgreSQL</div>
+            <div class="service"><span>04</span> · Qdrant</div>
+            <div class="service"><span>05</span> · Redis (optional)</div>
+            <div class="service"><span>06</span> · ERP simulator</div>
+            <div class="service"><span>07</span> · Nginx gateway</div>
+            <div class="service"><span>08</span> · Model APIs</div>
+          </div>
         </div>
-        <div class="docs-row">
-          <a href="https://github.com/venturaproject/ragers#configuration">Configuration guide ↗</a>
-          <a href="https://github.com/venturaproject/ragers/blob/main/doc/architecture.md">Architecture ↗</a>
-          <a href="https://github.com/venturaproject/ragers/blob/main/LICENSE">MIT License ↗</a>
+      </div>
+    </section>
+    <section class="content" id="docs">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker" data-i18n="docs.kicker">Project references</div><h2 data-i18n="docs.title">Explore the documentation.</h2></div>
+          <p class="section-note" data-i18n="docs.description">Architecture and implementation guides live alongside the source in the `doc/` directory.</p>
+        </div>
+        <div class="docs">
+          <a class="doc-link" href="https://github.com/venturaproject/ragers/blob/main/doc/architecture.md"><strong data-i18n="docs.architecture.title">System architecture</strong><span data-i18n="docs.architecture.text">Components, data flows, persistence, and operational trade-offs.</span></a>
+          <a class="doc-link" href="https://github.com/venturaproject/ragers/blob/main/doc/backend.md"><strong data-i18n="docs.backend.title">Backend</strong><span data-i18n="docs.backend.text">Rust layers, RAG pipeline, providers, and checks.</span></a>
+          <a class="doc-link" href="https://github.com/venturaproject/ragers/blob/main/doc/frontend.md"><strong data-i18n="docs.frontend.title">Frontend</strong><span data-i18n="docs.frontend.text">React structure and API boundary.</span></a>
+          <a class="doc-link" href="https://github.com/venturaproject/ragers/blob/main/doc/design-principles.md"><strong data-i18n="docs.principles.title">Design principles</strong><span data-i18n="docs.principles.text">DDD, SOLID boundaries, reliability, and testing.</span></a>
+          <a class="doc-link" href="https://github.com/venturaproject/ragers/blob/main/README.md"><strong data-i18n="docs.readme.title">Project README</strong><span data-i18n="docs.readme.text">Features, API, configuration, and development workflows.</span></a>
+          <a class="doc-link" href="https://github.com/venturaproject/ragers"><strong data-i18n="docs.source.title">Source repository</strong><span data-i18n="docs.source.text">Browse the code, report issues, and contribute.</span></a>
         </div>
       </div>
     </section>
   </main>
-
-  <footer><div class="wrap"><span>© Ragers · Built with Rust and React</span><span><a href="https://github.com/venturaproject/ragers">GitHub ↗</a> &nbsp;·&nbsp; <a href="https://github.com/venturaproject/ragers/blob/main/LICENSE">MIT License</a></span></div></footer>
-
+  <footer><div class="wrap"><span data-i18n="footer.tagline">© Ragers · Self-hosted knowledge application stack</span><span>Rust · React · PostgreSQL · Qdrant · MIT</span></div></footer>
   <script>
+    const translations = {
+      en: {
+        "page.title": "Ragers — A distributed RAG workspace",
+        "page.description": "Ragers is a self-hosted, distributed RAG application stack for secure knowledge ingestion, retrieval, and cited answers.",
+        "skip": "Skip to content",
+        "nav.label": "Main navigation", "brand.home": "Ragers home", "stack.label": "Technology stack",
+        "nav.features": "Capabilities", "nav.platform": "Platform", "nav.docs": "Docs",
+        "hero.imageAlt": "Ragers knowledge workspace showing document ingestion, Qdrant retrieval, and cited answers",
+        "hero.eyebrow": "Self-hosted · distributed RAG stack",
+        "hero.title": "Grounded answers.<br><span>Knowledge under your control.</span>",
+        "hero.description": "Ragers is an open-source foundation for building secure knowledge applications: ingest PDFs and business data, retrieve authorized sources, and return cited answers. A distributed application stack—not a CLI installer.",
+        "hero.platform": "Explore the platform ↓", "hero.readme": "Project overview ↗",
+        "features.kicker": "A system, not a single binary",
+        "features.title": "Knowledge in.<br>Evidence-backed answers out.",
+        "features.description": "Connect document ingestion, vector retrieval, a secure API, and model providers as one deployable environment.",
+        "features.ingest.number": "01 / INGEST", "features.ingest.title": "Bring in knowledge",
+        "features.ingest.text": "Extract text from PDFs or sync structured ERP/CRM records through the same chunking and embedding pipeline.",
+        "features.retrieve.number": "02 / RETRIEVE", "features.retrieve.title": "Find authorized sources",
+        "features.retrieve.text": "Search Qdrant with owner and document filters so each query retrieves only permitted content.",
+        "features.answer.number": "03 / ANSWER", "features.answer.title": "Return cited answers",
+        "features.answer.text": "Ground generation in retrieved passages, cite the sources, and say when the index has no answer.",
+        "features.tenant.number": "04 / ISOLATE", "features.tenant.title": "Keep tenants separate",
+        "features.tenant.text": "Apply authentication, RBAC, OAuth scopes, and tenant filters across protected workflows.",
+        "features.providers.number": "05 / FAIL OVER", "features.providers.title": "Recover across providers",
+        "features.providers.text": "Use Groq for chat with an NVIDIA fallback and independent circuit breakers; embeddings remain on NVIDIA.",
+        "features.deploy.number": "06 / OPERATE", "features.deploy.title": "Run coordinated services",
+        "features.deploy.text": "Use Docker Compose to coordinate the API, web app, PostgreSQL, Qdrant, Redis, and ERP simulator.",
+        "platform.kicker": "Distributed by design", "platform.title": "Services with clear roles.",
+        "platform.description": "The browser, API, databases, vector store, source system, and inference APIs communicate across explicit boundaries.",
+        "platform.diagram": "Ragers distributed application architecture",
+        "platform.clients": "Clients", "platform.browser": "Browser / Admin UI",
+        "platform.browser.text": "React application", "platform.apiClient": "External API clients",
+        "platform.apiClient.text": "OAuth2 and scoped API access", "platform.application": "Application services",
+        "platform.backend": "Ragers API · Rust / Axum",
+        "platform.backend.text": "Auth, ingestion, retrieval, chat, and orchestration",
+        "platform.source": "ERP / CRM source", "platform.source.text": "Separate read-only data source",
+        "platform.dependencies": "Data & inference services", "platform.postgres": "Application records and metadata",
+        "platform.qdrant": "Tenant-scoped vector search", "platform.redis": "Optional shared rate limits",
+        "platform.models": "NVIDIA / Groq APIs", "platform.models.text": "Embeddings and answer generation",
+        "platform.note.title": "One environment, multiple services.",
+        "platform.note.text": "Compose provides the local service network; production deployments can replace each dependency with managed or self-hosted equivalents.",
+        "deployment.kicker": "Deployment model", "deployment.title": "Configure the environment.",
+        "deployment.description": "There is no Ragers CLI installer. Docker Compose orchestrates the development services; production can use the same boundaries with managed infrastructure.",
+        "deployment.panel.title": "Local development stack",
+        "deployment.panel.text": "Set server-side credentials and service configuration in `.env`, then start the Compose environment. NVIDIA is required for embeddings; Groq is optional for chat failover. Provider keys never belong in the browser app.",
+        "deployment.setup": "Read setup guide ↗", "deployment.config": "Configuration ↗",
+        "deployment.services": "Docker Compose services",
+        "docs.kicker": "Project references", "docs.title": "Explore the documentation.",
+        "docs.description": "Architecture and implementation guides live alongside the source in the `doc/` directory.",
+        "docs.architecture.title": "System architecture", "docs.architecture.text": "Components, data flows, persistence, and operational trade-offs.",
+        "docs.backend.title": "Backend", "docs.backend.text": "Rust layers, RAG pipeline, providers, and checks.",
+        "docs.frontend.title": "Frontend", "docs.frontend.text": "React structure and API boundary.",
+        "docs.principles.title": "Design principles", "docs.principles.text": "DDD, SOLID boundaries, reliability, and testing.",
+        "docs.readme.title": "Project README", "docs.readme.text": "Features, API, configuration, and development workflows.",
+        "docs.source.title": "Source repository", "docs.source.text": "Browse the code, report issues, and contribute.",
+        "footer.tagline": "© Ragers · Self-hosted knowledge application stack",
+        "theme.light": "☼ Light", "theme.dark": "☾ Dark",
+      },
+      es: {
+        "page.title": "Ragers — Plataforma RAG distribuida",
+        "page.description": "Ragers es una plataforma RAG autoalojada y distribuida para ingerir conocimiento, recuperar fuentes y generar respuestas citadas.",
+        "skip": "Saltar al contenido",
+        "nav.label": "Navegación principal", "brand.home": "Inicio de Ragers", "stack.label": "Tecnologías",
+        "nav.features": "Capacidades", "nav.platform": "Plataforma", "nav.docs": "Documentación",
+        "hero.imageAlt": "Espacio de conocimiento Ragers con ingestión de documentos, recuperación en Qdrant y respuestas citadas",
+        "hero.eyebrow": "Autoalojado · entorno RAG distribuido",
+        "hero.title": "Respuestas fundamentadas.<br><span>El conocimiento bajo tu control.</span>",
+        "hero.description": "Ragers es una base de código abierto para crear aplicaciones de conocimiento seguras: ingiere PDF y datos empresariales, recupera fuentes autorizadas y devuelve respuestas citadas. Es una plataforma de servicios distribuida, no un instalador CLI.",
+        "hero.platform": "Explorar la plataforma ↓", "hero.readme": "Resumen del proyecto ↗",
+        "features.kicker": "Un sistema, no un único ejecutable",
+        "features.title": "Conocimiento dentro.<br>Respuestas con evidencia.",
+        "features.description": "Conecta ingestión documental, recuperación vectorial, una API segura y proveedores de modelos en un mismo entorno desplegable.",
+        "features.ingest.number": "01 / INGESTA", "features.ingest.title": "Incorpora conocimiento",
+        "features.ingest.text": "Extrae texto de PDF o sincroniza registros ERP/CRM mediante el mismo flujo de fragmentación y embeddings.",
+        "features.retrieve.number": "02 / RECUPERACIÓN", "features.retrieve.title": "Encuentra fuentes autorizadas",
+        "features.retrieve.text": "Busca en Qdrant aplicando filtros de propietario y documento para recuperar solo contenido permitido.",
+        "features.answer.number": "03 / RESPUESTAS", "features.answer.title": "Respuestas con citas",
+        "features.answer.text": "Genera a partir de fragmentos recuperados, cita las fuentes e indica cuándo no hay respuesta en el índice.",
+        "features.tenant.number": "04 / AISLAMIENTO", "features.tenant.title": "Aísla cada tenant",
+        "features.tenant.text": "Aplica autenticación, RBAC, scopes OAuth y filtros por tenant en los flujos protegidos.",
+        "features.providers.number": "05 / CONTINUIDAD", "features.providers.title": "Recuperación entre proveedores",
+        "features.providers.text": "Usa Groq para chat con NVIDIA como respaldo y circuit breakers independientes; los embeddings siguen en NVIDIA.",
+        "features.deploy.number": "06 / OPERACIÓN", "features.deploy.title": "Coordina los servicios",
+        "features.deploy.text": "Docker Compose coordina la API, la aplicación web, PostgreSQL, Qdrant, Redis y el simulador ERP.",
+        "platform.kicker": "Distribuida por diseño", "platform.title": "Servicios con responsabilidades claras.",
+        "platform.description": "El navegador, la API, las bases de datos, el almacén vectorial, el sistema de origen y las APIs de inferencia se comunican mediante límites explícitos.",
+        "platform.diagram": "Arquitectura distribuida de la aplicación Ragers",
+        "platform.clients": "Clientes", "platform.browser": "Navegador / panel",
+        "platform.browser.text": "Aplicación React", "platform.apiClient": "Clientes API externos",
+        "platform.apiClient.text": "OAuth2 y acceso con scopes", "platform.application": "Servicios de aplicación",
+        "platform.backend": "API Ragers · Rust / Axum",
+        "platform.backend.text": "Autenticación, ingesta, recuperación, chat y orquestación",
+        "platform.source": "Origen ERP / CRM", "platform.source.text": "Fuente de datos separada y de solo lectura",
+        "platform.dependencies": "Datos e inferencia", "platform.postgres": "Registros y metadatos de la aplicación",
+        "platform.qdrant": "Búsqueda vectorial por tenant", "platform.redis": "Límites de uso compartidos opcionales",
+        "platform.models": "APIs de NVIDIA / Groq", "platform.models.text": "Embeddings y generación de respuestas",
+        "platform.note.title": "Un entorno, varios servicios.",
+        "platform.note.text": "Compose proporciona la red local entre servicios; en producción cada dependencia puede sustituirse por una alternativa gestionada o autoalojada.",
+        "deployment.kicker": "Modelo de despliegue", "deployment.title": "Configura el entorno.",
+        "deployment.description": "Ragers no tiene un instalador CLI. Docker Compose orquesta los servicios de desarrollo; en producción se pueden conservar los mismos límites usando infraestructura gestionada.",
+        "deployment.panel.title": "Entorno local de desarrollo",
+        "deployment.panel.text": "Configura credenciales del servidor y servicios en `.env` y después inicia el entorno Compose. NVIDIA es necesario para embeddings; Groq es opcional para el failover de chat. Las claves de proveedor nunca deben llegar al navegador.",
+        "deployment.setup": "Guía de configuración ↗", "deployment.config": "Configuración ↗",
+        "deployment.services": "Servicios de Docker Compose",
+        "docs.kicker": "Referencias del proyecto", "docs.title": "Explora la documentación.",
+        "docs.description": "Las guías de arquitectura e implementación viven junto al código, dentro de `doc/`.",
+        "docs.architecture.title": "Arquitectura del sistema", "docs.architecture.text": "Componentes, flujos de datos, persistencia y decisiones operativas.",
+        "docs.backend.title": "Backend", "docs.backend.text": "Capas Rust, flujo RAG, proveedores y verificaciones.",
+        "docs.frontend.title": "Frontend", "docs.frontend.text": "Estructura React y límites de la API.",
+        "docs.principles.title": "Principios de diseño", "docs.principles.text": "DDD, límites SOLID, fiabilidad y pruebas.",
+        "docs.readme.title": "README del proyecto", "docs.readme.text": "Funciones, API, configuración y flujos de desarrollo.",
+        "docs.source.title": "Repositorio", "docs.source.text": "Explora el código, informa de problemas y contribuye.",
+        "footer.tagline": "© Ragers · Plataforma autoalojada de conocimiento",
+        "theme.light": "☼ Claro", "theme.dark": "☾ Oscuro",
+      },
+    };
+
     const root = document.documentElement;
+    const languageSwitcher = document.getElementById("language-switcher");
     const themeButton = document.getElementById("theme-toggle");
+    const languageStorageKey = "ragers-landing-language";
+    const themeStorageKey = "ragers-landing-theme";
+    let language = "en";
+
     function setTheme(theme) {
       root.dataset.theme = theme;
-      const isLight = theme === "light";
-      themeButton.textContent = isLight ? "☾ Dark" : "☼ Light";
-      themeButton.setAttribute("aria-label", `Switch to ${isLight ? "dark" : "light"} mode`);
-      try { localStorage.setItem("ragers-theme", theme); } catch (_) { /* Storage is optional. */ }
+      const light = theme === "light";
+      themeButton.textContent = translations[language][light ? "theme.dark" : "theme.light"];
+      themeButton.setAttribute(
+        "aria-label",
+        language === "es"
+          ? `Cambiar al tema ${light ? "oscuro" : "claro"}`
+          : `Switch to ${light ? "dark" : "light"} mode`,
+      );
     }
-    let savedTheme = "dark";
-    try { savedTheme = localStorage.getItem("ragers-theme") || "dark"; } catch (_) { /* Use the default theme. */ }
-    setTheme(savedTheme);
-    themeButton.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
 
-    const copyButton = document.getElementById("copy-command");
-    copyButton.addEventListener("click", async () => {
-      const command = document.getElementById("quickstart-command").textContent;
-      try {
-        await navigator.clipboard.writeText(command);
-        copyButton.textContent = "Copied!";
-        window.setTimeout(() => { copyButton.textContent = "Copy command"; }, 1500);
-      } catch (_) {
-        copyButton.textContent = "Select command above";
-        window.setTimeout(() => { copyButton.textContent = "Copy command"; }, 1800);
-      }
+    function setLanguage(nextLanguage) {
+      language = translations[nextLanguage] ? nextLanguage : "en";
+      const dictionary = translations[language];
+      root.lang = language;
+      document.title = dictionary["page.title"];
+      document.querySelector('meta[name="description"]').content = dictionary["page.description"];
+      document.querySelector('meta[property="og:title"]').content = dictionary["page.title"];
+      document.querySelector('meta[property="og:description"]').content = dictionary["page.description"];
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if (dictionary[key]) element.textContent = dictionary[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((element) => {
+        const key = element.dataset.i18nHtml;
+        if (dictionary[key]) element.innerHTML = dictionary[key];
+      });
+      document.querySelectorAll("[data-i18n-alt], [data-i18n-aria-label]").forEach((element) => {
+        const key = element.dataset.i18nAlt || element.dataset.i18nAriaLabel;
+        if (dictionary[key]) {
+          const attribute = element.dataset.i18nAlt ? "alt" : "aria-label";
+          element.setAttribute(attribute, dictionary[key]);
+        }
+      });
+      languageSwitcher.setAttribute("aria-label", language === "es" ? "Idioma" : "Language");
+      languageSwitcher.querySelectorAll("[data-language]").forEach((option) => {
+        option.setAttribute("aria-pressed", String(option.dataset.language === language));
+      });
+      setTheme(root.dataset.theme || "dark");
+    }
+
+    let savedTheme = null;
+    let savedLanguage = null;
+    try {
+      savedTheme = localStorage.getItem(themeStorageKey);
+      savedLanguage = localStorage.getItem(languageStorageKey);
+    } catch { /* Storage is optional. */ }
+    setTheme(savedTheme || "dark");
+    setLanguage(savedLanguage || (navigator.language.toLowerCase().startsWith("es") ? "es" : "en"));
+
+    themeButton.addEventListener("click", () => {
+      const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+      setTheme(nextTheme);
+      try { localStorage.setItem(themeStorageKey, nextTheme); } catch { /* Storage is optional. */ }
+    });
+    languageSwitcher.querySelectorAll("[data-language]").forEach((option) => {
+      option.addEventListener("click", () => {
+        setLanguage(option.dataset.language);
+        try { localStorage.setItem(languageStorageKey, option.dataset.language); } catch { /* Storage is optional. */ }
+      });
     });
   </script>
 </body>
