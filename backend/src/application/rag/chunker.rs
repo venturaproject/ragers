@@ -27,13 +27,13 @@ pub fn chunk_text(text: &str, size: usize, overlap: usize) -> Vec<ChunkSpan> {
     let mut spans = Vec::new();
     let mut start = 0usize;
     while start < chars.len() {
-        let hard_end = (start + size).min(chars.len());
+        let hard_end = start.saturating_add(size).min(chars.len());
         // Back off to the last whitespace in the second half of the window,
         // so a real cut doesn't land mid-word — but not so far back that the
         // chunk shrinks to nothing.
         let mut end = hard_end;
         if hard_end < chars.len() {
-            let search_from = start + size / 2;
+            let search_from = start.saturating_add(size / 2).min(hard_end);
             if let Some(ws) = (search_from..hard_end)
                 .rev()
                 .find(|&i| chars[i].is_whitespace())
@@ -114,5 +114,15 @@ mod tests {
         let spans = chunk_text(&text, 30, 29);
         assert!(!spans.is_empty());
         assert!(spans.len() < 1000); // sanity bound, not an infinite/degenerate split
+    }
+
+    #[test]
+    fn extremely_large_chunk_size_does_not_overflow() {
+        let spans = chunk_text("some text", usize::MAX, usize::MAX);
+
+        assert_eq!(spans.len(), 1);
+        assert_eq!(spans[0].text, "some text");
+        assert_eq!(spans[0].char_start, 0);
+        assert_eq!(spans[0].char_end, 9);
     }
 }

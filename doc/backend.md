@@ -39,6 +39,24 @@ See [`.env.example`](../.env.example). Keep provider keys server-side:
 The API never returns upstream credentials to a caller. Do not log tokens or
 include them in tests or fixtures.
 
+## Memory safety and bounds
+
+- Prefer safe Rust APIs. Keep `unsafe` blocks small and local; document the
+  invariants that make each operation valid, including pointer validity,
+  allocation size, initialization, and aliasing. Do not assume `unsafe` disables
+  slice bounds checks; raw-pointer operations still require explicit bounds
+  guarantees.
+- Review every size, offset, and capacity calculation for overflow before
+  allocating or copying. Use `checked_add`/`checked_mul` when overflow should be
+  rejected, and saturating arithmetic only when clamping is the intended
+  behavior.
+- When preparing buffers for FFI or a C string, account for every byte written,
+  including a trailing NUL. Keep the allocation, copy length, and terminator
+  index consistent.
+- Add boundary tests for empty and minimal inputs, exact capacity, and extreme
+  sizes. Clippy and compilation are useful checks, but they do not prove memory
+  safety or replace reviewing the bounds and invariants.
+
 ## Checks
 
 From `backend/`:
